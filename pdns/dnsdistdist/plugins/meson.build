@@ -1,5 +1,6 @@
 all_plugins = [
   'demo',
+  'redis',
 ]
 
 foreach plugin_name: all_plugins
