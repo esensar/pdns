@@ -137,7 +137,7 @@ static void addLuaBindings([[maybe_unused]] LuaContext& luaCtx, [[maybe_unused]]
 
   luaCtx.writeFunction("newRedisKVStore", [client](const std::shared_ptr<RedisClient>& redisClient, std::optional<LuaAssociativeTable<boost::variant<std::string, bool, LuaArray<std::string>>>> vars) {
     if (client) {
-      return KeyValueStorePtr(nullptr);
+      return std::shared_ptr<KeyValueStore>(nullptr);
     }
 
     std::optional<std::string> lookupAction;
@@ -159,7 +159,7 @@ static void addLuaBindings([[maybe_unused]] LuaContext& luaCtx, [[maybe_unused]]
     /*   /1* config.d_redisStats.emplace(uniqueId, std::shared_ptr(stats)); *1/ */
     /* }); */
 
-    return KeyValueStorePtr(new RedisKVStore(redisClient, lookupAction, dataName, stats));
+    return std::shared_ptr<KeyValueStore>(new RedisKVStore(redisClient, lookupAction, dataName, stats));
   });
 }
 
