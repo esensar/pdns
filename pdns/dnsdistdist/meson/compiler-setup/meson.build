@@ -9,7 +9,7 @@ add_project_arguments(
   '-Wmissing-declarations',
   '-Wredundant-decls',
   '-Wno-ignored-attributes',
-  '-fvisibility=hidden',
+  # '-fvisibility=hidden',
   language: ['c', 'cpp'],
 )
 
