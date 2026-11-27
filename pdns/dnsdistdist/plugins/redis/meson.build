@@ -8,7 +8,6 @@ if not dep_redis.found()
   endif
 endif
 
-conf.set('HAVE_REDIS', dep_redis.found(), description: 'Whether we have Redis')
 summary('Redis', dep_redis.found(), bool_yn: true, section: 'Key-Value')
 if dep_redis.found()
   summary('Redis version', dep_redis.version(), bool_yn: true, section: 'Key-Value')
@@ -23,4 +22,4 @@ plugin_sources = files(
 plugin_extras = files(
 )
 
-plugin_deps = [dep_pdns, dep_redis, dep_yahttp, dep_protozero]
+plugin_deps = [dep_pdns, dep_lua, dep_redis, dep_yahttp, dep_protozero]

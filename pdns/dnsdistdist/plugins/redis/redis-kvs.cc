@@ -1,4 +1,4 @@
-#ifdef HAVE_REDIS
+#include "redis-kvs.hh"
 
 RedisKVStore::RedisKVStore(const std::shared_ptr<RedisClient>& redisClient, std::optional<std::string> lookupAction, std::optional<std::string> dataName, std::shared_ptr<RedisStats> stats) :
   d_stats(stats)
@@ -54,5 +54,3 @@ bool RedisKVStore::keyExists(const std::string& key)
   }
   return result;
 }
-
-#endif // HAVE_REDIS

@@ -1,6 +1,4 @@
-#ifdef HAVE_REDIS
-
-#include "dnsdist-kvs.hh"
+#include "dnsdist-kv-types.hh"
 #include "redis.hh"
 
 class RedisKVStore : public KeyValueStore
@@ -16,4 +14,3 @@ private:
   std::unique_ptr<RedisKVClientInterface> d_redis{nullptr};
   std::shared_ptr<RedisStats> d_stats;
 };
-#endif // HAVE_REDIS
